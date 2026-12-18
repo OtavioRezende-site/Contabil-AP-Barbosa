@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contato · AP Barbosa Contábil</title>
+<script>document.documentElement.classList.add('js')</script>
 <meta name="description" content="Fale com a AP Barbosa Contábil pelo WhatsApp (21) 97393 4513, telefone, email ou presencialmente no Punto Offices, Rio de Janeiro.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contato · AP Barbosa Contábil">
@@ -94,12 +95,15 @@ body.menu-open .mobile-menu a.big{opacity:1;transform:none}
 .hero h1{font-size:clamp(2.9rem,7.6vw,6.7rem);max-width:12ch;margin:1.25rem 0 1.15rem;font-weight:540}
 .hero h1 em{color:var(--coral)}
 .line-mask{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
-.line-mask>span{display:block;transform:translateY(114%);animation:lineUp 1.15s var(--ease2) forwards}
+.line-mask>span{display:block}
+.js .line-mask>span{transform:translateY(114%);animation:lineUp 1.15s var(--ease2) forwards}
 .line-mask:nth-child(2)>span{animation-delay:.14s}
 .line-mask:nth-child(3)>span{animation-delay:.28s}
 @keyframes lineUp{to{transform:translateY(0)}}
-.hero-sub{font-size:clamp(1.05rem,1.6vw,1.28rem);color:rgba(255,255,255,.88);max-width:52ch;opacity:0;animation:fadeUp 1s var(--ease) .55s forwards}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem;opacity:0;animation:fadeUp 1s var(--ease) .72s forwards}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.28rem);color:rgba(255,255,255,.88);max-width:52ch;}
+.js .hero-sub{opacity:0;animation:fadeUp 1s var(--ease) .55s forwards}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
+.js .hero-ctas{opacity:0;animation:fadeUp 1s var(--ease) .72s forwards}
 @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .hero-stats{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);background:rgba(24,24,27,.45);backdrop-filter:blur(14px)}
 .hero-stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -317,6 +321,33 @@ nav.scrolled .nav-links a.active{color:var(--coral-deep)}
 body.menu-open nav{z-index:175;background:transparent;box-shadow:none;backdrop-filter:none}
 body.menu-open .brand{color:#fff}
 @media(max-width:980px){.next-pages{grid-template-columns:1fr}.page-hero{padding:8.5rem 0 4.5rem}}
+
+.js .rv{opacity:0;transform:translateY(48px) scale(.99);transition:opacity .6s ease-out,transform .95s cubic-bezier(.25,.46,.45,.94)}
+.js .rv-l{opacity:0;transform:translateX(-46px) scale(.98);transition:opacity .65s ease-out,transform 1s cubic-bezier(.25,.46,.45,.94)}
+.js .rv-r{opacity:0;transform:translateX(46px) scale(.98);transition:opacity .65s ease-out,transform 1s cubic-bezier(.25,.46,.45,.94)}
+.js .rv-clip{opacity:0;clip-path:none;transform:translateY(48px) scale(.99);transition:opacity .6s ease-out,transform .95s cubic-bezier(.25,.46,.45,.94)}
+.js .next-card.rv,.js .mode.rv-l,.js .mode.rv-r,.js .about-visual.rv-r{transform:translateY(48px) scale(.955)}
+.js .pain-row.rv,.js .diff.rv,.js .faq-item.rv,.js .acc-item.rv{transform:translateY(38px)}
+.js .stat.rv{transform:translateY(36px) scale(.97)}
+.js .d1,.js .d2,.js .d3,.js .d4,.js .d5{transition-delay:0ms}
+.js .rv.in,.js .rv-l.in,.js .rv-r.in,.js .rv-clip.in{opacity:1!important;transform:none!important;clip-path:none!important;transition-delay:var(--rvd,0ms)}
+.js .hero-stats .stat.rv.in{transition-delay:calc(var(--rvd,0ms) + 520ms)}
+.js .rv:not(.in),.js .rv-l:not(.in),.js .rv-r:not(.in),.js .rv-clip:not(.in){transition-delay:0ms}
+.js .next-card.rv.in:hover{transform:translateY(-8px)!important}
+.js .btn.rv.in:hover{transform:translateY(-3px)!important}
+.js .hero-badge{opacity:0;animation:fadeUp .9s var(--ease) .08s forwards}
+.js .page-hero .crumb{opacity:0;animation:fadeUp .85s var(--ease) .02s forwards}
+.js .page-hero .eyebrow{opacity:0;animation:fadeUp .85s var(--ease) .16s forwards}
+
+/* motion v2 scroll reveal mobile e desktop */
+.rv-line{display:block;overflow:hidden;padding:.1em .09em .16em 0;margin:-.1em -.09em -.16em 0}
+.js .rv-line-in{display:block;transform:translateY(114%);transition:transform .95s cubic-bezier(.25,.46,.45,.94)}
+.js .in .rv-line-in{transform:none;transition-delay:calc(var(--rvd,0ms) + 60ms)}
+@media(prefers-reduced-motion:reduce){
+ .js .rv,.js .rv-l,.js .rv-r,.js .rv-clip,.js .rv-line-in{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+ .hero-sub,.hero-ctas,.hero-badge,.page-hero .crumb,.page-hero .eyebrow{opacity:1!important;transform:none!important;animation:none!important}
+ .line-mask>span{transform:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -456,10 +487,25 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const track = document.getElementById('marqueeTrack');
 if(track) track.innerHTML += track.innerHTML;
 /* reveal repeat on scroll up and down */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  e.target.classList.toggle('in', e.isIntersecting);
-}), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-clip').forEach(el => io.observe(el));
+/* reveal v2 entra cedo, repete so depois de sair bem da vista, stagger por lote que entra junto */
+document.querySelectorAll('.sec-head h2,.rv h2,h2.rv').forEach(h => {
+  if (h.querySelector('.rv-line')) return;
+  h.innerHTML = '<span class="rv-line"><span class="rv-line-in">' + h.innerHTML + '</span></span>';
+});
+const rvEls = document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-clip');
+if (reduced || !('IntersectionObserver' in window)) {
+  rvEls.forEach(el => el.classList.add('in'));
+} else {
+  const rvEnter = new IntersectionObserver(es => {
+    const batch = es.filter(e => e.isIntersecting && !e.target.classList.contains('in'));
+    batch.sort((a,b) => { const ra = a.target.getBoundingClientRect(), rb = b.target.getBoundingClientRect(); return ra.top - rb.top || ra.left - rb.left; });
+    batch.forEach((e,i) => { e.target.style.setProperty('--rvd', Math.min(i,5)*85 + 'ms'); e.target.classList.add('in'); });
+  }, {threshold:0, rootMargin:'0px 0px -8% 0px'});
+  const rvExit = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) { e.target.style.setProperty('--rvd','0ms'); e.target.classList.remove('in'); }
+  }), {threshold:0, rootMargin:'22% 0px 22% 0px'});
+  rvEls.forEach(el => { rvEnter.observe(el); rvExit.observe(el); });
+}
 /* counters with confirmed numbers only, repeat each entry */
 const fmt = n => n.toLocaleString('pt-BR');
 const cio = new IntersectionObserver(es => es.forEach(e => {
